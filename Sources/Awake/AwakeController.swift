@@ -49,6 +49,7 @@ final class AwakeController: ObservableObject {
     }
 
     static let durations: [(label: String, seconds: TimeInterval?)] = [
+        ("1 minute (test)", 60),
         ("30 minutes", 30 * 60),
         ("1 hour", 60 * 60),
         ("2 hours", 2 * 60 * 60),
