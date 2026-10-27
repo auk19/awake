@@ -15,12 +15,10 @@ jobs:
         run: swift build
       - name: Test
         run: scripts/test.sh
-      - name: Format check
-        run: scripts/lint.sh
-      - name: Lint (SwiftLint, includes cyclomatic complexity)
+      - name: Format check and lint (swift-format, SwiftLint)
         run: |
           brew install swiftlint
-          swiftlint lint --strict
+          scripts/lint.sh
   scripts:
     runs-on: ubuntu-latest
     steps:

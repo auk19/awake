@@ -4,4 +4,7 @@ included:
 excluded:
   - .build
   - build
+disabled_rules:
+  # swift-format is the repo's formatter and adds trailing commas to multi-line literals.
+  - trailing_comma
 line_length: 120

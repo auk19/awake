@@ -7,7 +7,7 @@ macOS menu-bar app that keeps the Mac awake (even lid closed) for a set time, wi
 - build: `swift build` (app bundle: `scripts/build.sh` → `build/Awake.app`)
 - test: `scripts/test.sh` (wraps `swift test`; adds framework paths when only Command Line Tools are installed)
 - format: `swift format --in-place --recursive Sources Tests Package.swift`
-- lint: `scripts/lint.sh`
+- lint (swift-format + SwiftLint): `scripts/lint.sh` (needs `brew install swiftlint`)
 - run locally: `scripts/build.sh && open build/Awake.app`
 - git hooks (once per clone): `scripts/install-hooks.sh`
 
