@@ -1,0 +1,7 @@
+included:
+  - Sources
+  - Tests
+excluded:
+  - .build
+  - build
+line_length: 120

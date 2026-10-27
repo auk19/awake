@@ -5,7 +5,9 @@ import UserNotifications
 /// How hot the Mac may get before the heat guard ends the session.
 /// Values match ProcessInfo.ThermalState raw values.
 enum HeatLimit: Int, CaseIterable, Identifiable {
-    case fair = 1, serious = 2, critical = 3
+    case fair = 1
+    case serious = 2
+    case critical = 3
 
     var id: Int { rawValue }
 

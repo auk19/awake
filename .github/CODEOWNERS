@@ -1,0 +1,11 @@
+# Sensitive paths only. PRs touching these also get the needs-human label.
+/scripts/setup-sudoers.sh      @auk19
+/scripts/watchdog.sh           @auk19
+/scripts/install.sh            @auk19
+/scripts/uninstall.sh          @auk19
+/Sources/Awake/SleepControl.swift @auk19
+/.github/                      @auk19
+/AGENTS.md                     @auk19
+/CLAUDE.md                     @auk19
+/REVIEW.md                     @auk19
+/.agents/                      @auk19

@@ -52,5 +52,10 @@ sudo scripts/setup-sudoers.sh --remove
 ## Development
 
 ```bash
-scripts/build.sh    # builds build/Awake.app
+scripts/install-hooks.sh   # once per clone: pre-commit format + secret check
+scripts/build.sh           # builds build/Awake.app
+scripts/test.sh            # runs the tests
+scripts/lint.sh            # format check
 ```
+
+See [AGENTS.md](AGENTS.md) for the full command list and conventions.
