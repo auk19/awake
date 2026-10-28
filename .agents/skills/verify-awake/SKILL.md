@@ -16,7 +16,7 @@ remotely, that sleeps the Mac and drops them: check `pmset -g | grep SleepDisabl
 Run `.agents/skills/verify-awake/verify.sh` and include its output. Every line must say `ok`.
 
 ## 3. Session checks (the human does the physical steps)
-Ask the human to start a session from the menu bar, then run `verify.sh` again at each point:
+Ask the human to start a session from the menu bar, then run `verify.sh --state` at each point:
 
 | When | Expect |
 |---|---|
@@ -27,4 +27,5 @@ Ask the human to start a session from the menu bar, then run `verify.sh` again a
 To rule out the display-sleep idle timer as the cause of "turned off", check `pmset -g assertions` for a
 `PreventUserIdleDisplaySleep` holder (e.g. coreaudiod), or close the lid well inside the `displaysleep` minutes.
 
-With an external display connected, closing the lid must leave the displays on.
+With an external display connected, closing the lid must leave the displays on. Unplugging it with the lid
+still closed must then turn the built-in off within ~10 s.

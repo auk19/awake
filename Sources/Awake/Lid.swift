@@ -4,16 +4,19 @@ import IOKit
 /// With `disablesleep` on, closing the lid no longer turns the display off; it stays lit until
 /// the display-sleep idle timer runs out. This decides when to turn it off ourselves.
 struct LidWatcher {
-    private var wasClosed: Bool
+    /// Lid closed with no external display in use: the screen is lit for nobody.
+    private var wasUnseen: Bool
 
     init(lidClosed: Bool) {
-        wasClosed = lidClosed
+        wasUnseen = lidClosed
     }
 
-    /// True when the lid has just closed during a session and nothing but the built-in display is in use.
+    /// True during a session when the display has just become unseen: the lid closed, or the last
+    /// external display was unplugged with the lid already closed.
     mutating func update(lidClosed: Bool, isAwake: Bool, hasExternalDisplay: Bool) -> Bool {
-        defer { wasClosed = lidClosed }
-        return lidClosed && !wasClosed && isAwake && !hasExternalDisplay
+        let unseen = lidClosed && !hasExternalDisplay
+        defer { wasUnseen = unseen }
+        return unseen && !wasUnseen && isAwake
     }
 }
 
