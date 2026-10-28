@@ -24,7 +24,7 @@ The screen locks on the user's own delay, the same as a normal lid close that sl
 this over locking immediately.
 
 ## Consequences
-- The display goes off up to ~10 seconds after the lid closes.
+- The display goes off up to ~10 seconds after it becomes unseen (lid close, or unplugging the last monitor).
 - With a lock delay set (5 minutes on the owner's Mac), someone who opens the lid within that delay gets an
   unlocked Mac. This is the "Mac left unlocked" failure mode in REVIEW.md, accepted here because it matches
   macOS's own lid-close behaviour.
