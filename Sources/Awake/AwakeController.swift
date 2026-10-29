@@ -63,6 +63,7 @@ final class AwakeController: ObservableObject {
 
     private let defaults = UserDefaults.standard
     private var timer: Timer?
+    private var lid = LidWatcher(lidClosed: Lid.isClosed())
 
     init() {
         heatLimit = HeatLimit(rawValue: defaults.integer(forKey: "heatLimit")) ?? .serious
@@ -163,6 +164,9 @@ final class AwakeController: ObservableObject {
 
     private func tick() {
         refresh()
+        if lid.update(lidClosed: Lid.isClosed(), isAwake: isAwake, hasExternalDisplay: Lid.hasExternalDisplay()) {
+            SleepControl.sleepDisplayNow()
+        }
         guard isAwake else { return }
         if let reason = guardReason() {
             end(reason: reason.prefix(1).uppercased() + reason.dropFirst())

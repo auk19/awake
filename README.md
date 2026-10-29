@@ -9,6 +9,7 @@ Built for keeping Claude Code Remote Control sessions reachable from a phone.
 - **Timer:** stay awake for 30 minutes, 1, 2, 4 or 8 hours, or until you stop it.
 - **Heat guard:** reads the macOS thermal state (Cool → Warm → Hot → Critical) and restores sleep when it reaches your limit. Default: Hot ("Serious").
 - **Battery guard:** restores sleep when on battery below a set percentage. Default: 20%.
+- **Display off with the lid closed:** keeping the Mac awake also keeps the screen lit after you close the lid, so Awake turns the display off when the lid closes (unless an external display is connected). Your screen lock setting still applies.
 - **Safe exits:** quitting restores sleep. A watchdog runs every minute and restores sleep if Awake crashes or is force-quit. Launching Awake also restores sleep if a previous run left it off.
 - Sends a notification whenever a guard or the timer ends a session.
 

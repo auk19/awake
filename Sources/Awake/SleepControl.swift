@@ -34,6 +34,12 @@ enum SleepControl {
         return message.isEmpty ? "pmset failed (exit \(result.status))" : message
     }
 
+    /// Turns the display off now, like the display-sleep timer running out. Needs no root.
+    static func sleepDisplayNow() {
+        run(pmset, ["displaysleepnow"])
+    }
+
+    @discardableResult
     private static func run(_ path: String, _ arguments: [String]) -> (status: Int32, output: String) {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: path)
