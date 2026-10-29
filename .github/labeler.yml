@@ -1,0 +1,14 @@
+# Keep in sync with .github/CODEOWNERS.
+needs-human:
+  - changed-files:
+      - any-glob-to-any-file:
+          - scripts/setup-sudoers.sh
+          - scripts/watchdog.sh
+          - scripts/install.sh
+          - scripts/uninstall.sh
+          - Sources/Awake/SleepControl.swift
+          - .github/**
+          - AGENTS.md
+          - CLAUDE.md
+          - REVIEW.md
+          - .agents/**
