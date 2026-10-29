@@ -125,8 +125,10 @@ final class AwakeController: ObservableObject {
         isAwake = true
         endsAt = seconds.map { Date().addingTimeInterval($0) }
         message = nil
-        activity = ProcessInfo.processInfo.beginActivity(
-            options: .userInitiatedAllowingIdleSystemSleep, reason: "Awake session guards")
+        if activity == nil {
+            activity = ProcessInfo.processInfo.beginActivity(
+                options: .userInitiatedAllowingIdleSystemSleep, reason: "Awake session guards")
+        }
     }
 
     func stop() {
