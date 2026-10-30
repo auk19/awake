@@ -64,6 +64,8 @@ final class AwakeController: ObservableObject {
     private let defaults = UserDefaults.standard
     private var timer: Timer?
     private var lid = LidWatcher(lidClosed: Lid.isClosed())
+    /// Held during a session so App Nap can't stretch the tick. Doesn't affect display or system sleep.
+    private var activity: NSObjectProtocol?
 
     init() {
         heatLimit = HeatLimit(rawValue: defaults.integer(forKey: "heatLimit")) ?? .serious
@@ -88,7 +90,7 @@ final class AwakeController: ObservableObject {
 
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
 
-        timer = Timer.scheduledTimer(withTimeInterval: 10, repeats: true) { [weak self] _ in
+        timer = Ticker.schedule(every: 10) { [weak self] in
             Task { @MainActor in self?.tick() }
         }
     }
@@ -123,6 +125,10 @@ final class AwakeController: ObservableObject {
         isAwake = true
         endsAt = seconds.map { Date().addingTimeInterval($0) }
         message = nil
+        if activity == nil {
+            activity = ProcessInfo.processInfo.beginActivity(
+                options: .userInitiatedAllowingIdleSystemSleep, reason: "Awake session guards")
+        }
     }
 
     func stop() {
@@ -142,6 +148,10 @@ final class AwakeController: ObservableObject {
         isAwake = false
         endsAt = nil
         message = reason
+        if let activity {
+            ProcessInfo.processInfo.endActivity(activity)
+            self.activity = nil
+        }
         if let reason { notify("Your Mac can sleep again", reason) }
     }
 
