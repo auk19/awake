@@ -16,6 +16,7 @@ macOS menu-bar app that keeps the Mac awake (even lid closed) for a set time, wi
 - `AwakeController.swift`: all state and rules (timer, heat/battery guards, notifications). `@MainActor`.
 - `SleepControl.swift`: the only code that runs `sudo`/`pmset`. Only `pmset -a disablesleep 0|1` is allowed password-free.
 - `Battery.swift`: IOKit power-source reading.
+- `Lid.swift`: lid and external-display state; `LidWatcher` decides when a lid close should turn the display off.
 - `scripts/`: packaging, sudoers setup, LaunchAgent watchdog that restores sleep if the app dies.
 - Decisions: `docs/decisions/`.
 
